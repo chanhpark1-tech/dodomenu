@@ -1,61 +1,64 @@
 
 <!DOCTYPE html>
 <html lang="ko">
+
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
     <title>dodomenu</title>
 
-    <style>
-        body {
-            margin: 0;
-            height: 100vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            font-family: Arial, sans-serif;
-        }
-
-        h1 {
-            font-size: 48px;
-            font-weight: bold;
-        }
-
-        button {
-            margin-top: 30px;
-            padding: 14px 32px;
-            font-size: 18px;
-            cursor: pointer;
-            background-color: #222;
-            color: white;
-            border: none;
-            border-radius: 6px;
-        }
-
-        button:hover {
-            background-color: #444;
-        }
-    </style>
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="css/order.css">
+    <link rel="stylesheet" href="css/menu.css">
+    <link rel="stylesheet" href="css/settings.css">
 </head>
 
 <body>
 
-    <h1>dodomenu</h1>
+    <!-- 왼쪽 사이드바 -->
+    <aside class="sidebar">
 
-    <button onclick="openMenu()">
-        메뉴 변경
-    </button>
+        <!-- 매장 이름 -->
+        <div id="storeName">dodomenu</div>
 
-    <script>
-        function openMenu() {
-            window.open(
-                'menu.html',
-                'menuWindow',
-                'width=1000,height=800,resizable=yes'
-            );
-        }
-    </script>
+        <!-- 상단 메뉴 -->
+        <nav class="top-menu">
+
+            <button class="menu-button"
+                    data-page="order">
+                오더 관리
+            </button>
+
+        </nav>
+
+        <!-- 하단 메뉴 -->
+        <nav class="bottom-menu">
+
+            <button class="menu-button"
+                    data-page="menu">
+                메뉴 관리
+            </button>
+
+            <button class="menu-button"
+                    data-page="settings">
+                설정
+            </button>
+
+        </nav>
+
+    </aside>
+
+    <!-- 메인 화면 -->
+    <main id="mainContent">
+    </main>
+
+    <!-- JavaScript -->
+    <script type="module" src="js/main.js"></script>
 
 </body>
+
 </html>

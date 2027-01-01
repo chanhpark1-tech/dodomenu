@@ -1,0 +1,167 @@
+
+/* ========================================
+   dodomenu - common.css
+   공통 디자인 및 화면 레이아웃
+   ======================================== */
+
+
+/* 1. 공통 디자인 변수 */
+
+:root {
+    --sidebar-width: 200px;
+
+    --color-primary: #2563eb;
+    --color-sidebar: #202936;
+    --color-background: #f5f6f8;
+    --color-surface: #ffffff;
+    --color-text: #202936;
+    --color-border: #dddddd;
+
+    --border-radius: 8px;
+}
+
+
+/* 2. 기본 초기화 */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    display: flex;
+    height: 100vh;
+    height: 100dvh;
+
+    font-family: Arial, sans-serif;
+    color: var(--color-text);
+    background: var(--color-background);
+}
+
+button, input, select, textarea {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+button:disabled {
+    cursor: not-allowed;
+}
+
+
+/* 3. 왼쪽 사이드바 */
+
+.sidebar {
+    width: var(--sidebar-width);
+    flex-shrink: 0;
+
+    display: flex;
+    flex-direction: column;
+
+    padding: 15px;
+
+    background: var(--color-sidebar);
+    color: white;
+}
+
+
+/* 4. 매장 이름 */
+
+#storeName {
+    font-size: 24px;
+    font-weight: bold;
+
+    padding: 15px 5px;
+    margin-bottom: 20px;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* 5. 메뉴 배치 */
+
+.top-menu {
+    display: flex;
+    flex-direction: column;
+}
+
+.bottom-menu {
+    display: flex;
+    flex-direction: column;
+
+    margin-top: auto;
+}
+
+
+/* 6. 메뉴 버튼 */
+
+.menu-button {
+    width: 100%;
+    padding: 15px;
+    margin-bottom: 5px;
+
+    border: none;
+    border-radius: var(--border-radius);
+
+    background: transparent;
+    color: white;
+
+    font-size: 16px;
+    text-align: left;
+}
+
+.menu-button:hover {
+    background: #374151;
+}
+
+.menu-button.active {
+    background: #46556b;
+}
+
+
+/* 7. 오른쪽 메인 화면 */
+
+#mainContent {
+    flex: 1;
+    min-width: 0;
+
+    padding: 30px;
+    overflow: auto;
+}
+
+
+/* 8. 공통 제목 */
+
+h2 {
+    margin-top: 0;
+    margin-bottom: 25px;
+}
+
+
+/* 9. 좁은 화면 대응 */
+
+@media (max-width: 600px) {
+
+    :root {
+        --sidebar-width: 110px;
+    }
+
+    .sidebar {
+        padding: 8px;
+    }
+
+    #storeName {
+        font-size: 16px;
+    }
+
+    .menu-button {
+        padding: 12px 8px;
+        font-size: 14px;
+    }
+
+    #mainContent {
+        padding: 15px;
+    }
+}
